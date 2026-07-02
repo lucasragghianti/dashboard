@@ -1,0 +1,454 @@
+:root {
+  --bg: #f3efe6;
+  --surface: rgba(255, 253, 247, 0.86);
+  --surface-strong: #fffdf7;
+  --surface-muted: rgba(255, 250, 240, 0.72);
+  --text: #1a1f1d;
+  --text-soft: #5b655f;
+  --line: rgba(26, 31, 29, 0.1);
+  --brand: #0f766e;
+  --brand-soft: rgba(15, 118, 110, 0.12);
+  --brand-warm: #b45309;
+  --brand-cool: #164e63;
+  --danger: #b42318;
+  --shadow: 0 24px 60px rgba(22, 31, 30, 0.08);
+  --radius-xl: 32px;
+  --radius-lg: 24px;
+  --radius-md: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: "IBM Plex Sans", sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(180, 83, 9, 0.14), transparent 26%),
+    radial-gradient(circle at top right, rgba(15, 118, 110, 0.16), transparent 32%),
+    linear-gradient(180deg, #f8f4ec 0%, #efe7d8 100%);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.45) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.45) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.8), transparent 100%);
+}
+
+.app-shell {
+  position: relative;
+  width: min(1440px, calc(100% - 32px));
+  margin: 24px auto 48px;
+}
+
+.hero,
+.control-panel,
+.panel {
+  backdrop-filter: blur(14px);
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: var(--shadow);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.8fr);
+  gap: 24px;
+  padding: 32px;
+  border-radius: var(--radius-xl);
+}
+
+.eyebrow,
+.section-kicker {
+  margin: 0 0 10px;
+  color: var(--brand);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hero h1,
+.panel h2 {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  line-height: 1;
+}
+
+.hero h1 {
+  max-width: 12ch;
+  font-size: clamp(2.4rem, 6vw, 4.6rem);
+}
+
+.hero-copy {
+  max-width: 58ch;
+  margin: 18px 0 0;
+  color: var(--text-soft);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.hero-status {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+.status-chip {
+  padding: 18px 20px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-muted);
+  border: 1px solid var(--line);
+}
+
+.status-chip span {
+  display: block;
+  color: var(--text-soft);
+  font-size: 0.85rem;
+}
+
+.status-chip strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 1.05rem;
+}
+
+.status-chip-accent {
+  background:
+    linear-gradient(135deg, rgba(15, 118, 110, 0.14), rgba(22, 78, 99, 0.14)),
+    var(--surface-muted);
+}
+
+.control-panel {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 18px;
+  padding: 18px;
+  border-radius: var(--radius-lg);
+}
+
+.tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tab {
+  appearance: none;
+  border: 0;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.65);
+  color: var(--text-soft);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 180ms ease, background 180ms ease, color 180ms ease;
+}
+
+.tab:hover,
+.tab:focus-visible {
+  transform: translateY(-1px);
+  outline: none;
+  color: var(--text);
+}
+
+.tab.active {
+  color: white;
+  background: linear-gradient(135deg, var(--brand), var(--brand-cool));
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.filter-group {
+  display: grid;
+  gap: 8px;
+}
+
+.filter-group label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-soft);
+}
+
+.filter-group input,
+.filter-group select {
+  min-width: 150px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font: inherit;
+  background: white;
+  color: var(--text);
+}
+
+.warnings {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.warning-card {
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: rgba(180, 35, 24, 0.08);
+  border: 1px solid rgba(180, 35, 24, 0.16);
+  color: #7a271a;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.kpi-card {
+  grid-column: span 3;
+  padding: 22px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-strong);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: var(--shadow);
+}
+
+.kpi-card.primary {
+  background: linear-gradient(135deg, rgba(15, 118, 110, 0.12), rgba(180, 83, 9, 0.12)), var(--surface-strong);
+}
+
+.kpi-label {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.kpi-value {
+  margin: 10px 0 8px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(1.8rem, 2vw, 2.5rem);
+}
+
+.kpi-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--text-soft);
+  font-size: 0.92rem;
+}
+
+.delta {
+  font-weight: 700;
+}
+
+.delta.positive {
+  color: var(--brand);
+}
+
+.delta.negative {
+  color: var(--danger);
+}
+
+.panel {
+  margin-top: 18px;
+  padding: 24px;
+  border-radius: var(--radius-xl);
+}
+
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: end;
+  margin-bottom: 18px;
+}
+
+.comparison-copy {
+  max-width: 40ch;
+  margin: 0;
+  color: var(--text-soft);
+  text-align: right;
+  line-height: 1.5;
+}
+
+.funnel-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.funnel-step {
+  position: relative;
+  padding: 20px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(250, 247, 241, 0.88));
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.funnel-step::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--brand), var(--brand-warm));
+}
+
+.funnel-step h3 {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-soft);
+}
+
+.funnel-step strong {
+  display: block;
+  margin-top: 10px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.75rem;
+}
+
+.funnel-step span {
+  display: block;
+  margin-top: 8px;
+  color: var(--text-soft);
+  font-size: 0.95rem;
+}
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.chart-grid .panel {
+  margin-top: 0;
+}
+
+canvas {
+  width: 100%;
+  max-height: 340px;
+}
+
+.tables-panel table {
+  width: 100%;
+  min-width: 980px;
+  border-collapse: collapse;
+}
+
+.table-wrap {
+  overflow: auto;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+}
+
+th,
+td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+
+th {
+  position: sticky;
+  top: 0;
+  background: #faf6ed;
+  z-index: 1;
+  font-size: 0.84rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-soft);
+}
+
+tbody tr:hover {
+  background: rgba(15, 118, 110, 0.04);
+}
+
+.source-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.source-pill.meta {
+  color: #7c2d12;
+  background: rgba(180, 83, 9, 0.12);
+}
+
+.source-pill.google {
+  color: #0f766e;
+  background: rgba(15, 118, 110, 0.12);
+}
+
+.empty-state {
+  padding: 18px;
+  color: var(--text-soft);
+}
+
+@media (max-width: 1180px) {
+  .hero,
+  .chart-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kpi-card {
+    grid-column: span 6;
+  }
+
+  .funnel-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    width: min(100% - 20px, 1440px);
+    margin: 12px auto 32px;
+  }
+
+  .hero,
+  .control-panel,
+  .panel {
+    padding: 18px;
+    border-radius: 24px;
+  }
+
+  .control-panel,
+  .panel-heading {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .comparison-copy {
+    text-align: left;
+  }
+
+  .kpi-card {
+    grid-column: span 12;
+  }
+
+  .funnel-grid {
+    grid-template-columns: 1fr;
+  }
+}

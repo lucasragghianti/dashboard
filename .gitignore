@@ -1,0 +1,4 @@
+docs/data/dashboard-data-*.json
+docs/data/manifest.json
+node_modules/
+.codex

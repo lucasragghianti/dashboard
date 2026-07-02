@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard de Funil de Tráfego</title>
+    <meta
+      name="description"
+      content="Dashboard de performance de tráfego com Meta Ads, Google Ads e leads atribuídos por UTM."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css?v=__BUILD_VERSION__" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Traffic Funnel</p>
+          <h1>Meta Ads + Google Ads + Leads em um funil único</h1>
+          <p class="hero-copy">
+            Investimento, impressões, cliques, page views e leads atribuídos por UTM com atualização automática.
+          </p>
+        </div>
+        <div class="hero-status">
+          <div class="status-chip">
+            <span>Atualizado em</span>
+            <strong id="generated-at">Carregando...</strong>
+          </div>
+          <div class="status-chip status-chip-accent">
+            <span>Versão</span>
+            <strong id="build-version">-</strong>
+          </div>
+        </div>
+      </header>
+
+      <section class="control-panel">
+        <div class="tabs" role="tablist" aria-label="Fontes">
+          <button class="tab active" data-tab="combined" type="button">Geral</button>
+          <button class="tab" data-tab="meta" type="button">Meta Ads</button>
+          <button class="tab" data-tab="google" type="button">Google Ads</button>
+        </div>
+
+        <div class="filters">
+          <div class="filter-group">
+            <label for="preset">Período</label>
+            <select id="preset">
+              <option value="7d">Últimos 7 dias</option>
+              <option value="30d" selected>Últimos 30 dias</option>
+              <option value="month">Mês atual</option>
+              <option value="prev-month">Mês anterior</option>
+              <option value="custom">Personalizado</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="start-date">De</label>
+            <input id="start-date" type="date" />
+          </div>
+
+          <div class="filter-group">
+            <label for="end-date">Até</label>
+            <input id="end-date" type="date" />
+          </div>
+        </div>
+      </section>
+
+      <section id="warnings" class="warnings"></section>
+
+      <section class="kpi-grid" id="kpi-grid"></section>
+
+      <section class="panel funnel-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">Funil</p>
+            <h2>Investimento até lead</h2>
+          </div>
+          <p class="comparison-copy" id="comparison-summary"></p>
+        </div>
+        <div class="funnel-grid" id="funnel-grid"></div>
+      </section>
+
+      <section class="chart-grid">
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">Tendência</p>
+              <h2>Investimento e leads por dia</h2>
+            </div>
+          </div>
+          <canvas id="volume-chart"></canvas>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">Tráfego</p>
+              <h2>Impressões, cliques e page views</h2>
+            </div>
+          </div>
+          <canvas id="traffic-chart"></canvas>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">Eficiência</p>
+              <h2>CPL, CPC e CTR</h2>
+            </div>
+          </div>
+          <canvas id="efficiency-chart"></canvas>
+        </article>
+      </section>
+
+      <section class="panel tables-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">Otimização</p>
+            <h2>Campanhas</h2>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="campaign-table"></table>
+        </div>
+      </section>
+
+      <section class="panel tables-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">Otimização</p>
+            <h2>Conjuntos</h2>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="adset-table"></table>
+        </div>
+      </section>
+
+      <section class="panel tables-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">Otimização</p>
+            <h2>Anúncios</h2>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="ad-table"></table>
+        </div>
+      </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script type="module" src="./app.js?v=__BUILD_VERSION__"></script>
+  </body>
+</html>
